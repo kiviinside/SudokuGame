@@ -1,0 +1,137 @@
+/* Сброс и базовые настройки */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #7599be;
+  --text-color: #041744;
+  --button-bg: #b5d3f1;
+  --accent-color: #2d222f;
+  --border-color: #2a2b4e;
+  --card-bg: #4b2138;
+  --input-bg: #fbe2e3d3;
+  --error-color: #510000;
+  --success-border: #fbe2e2d3;
+  --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    margin: 0;
+    color: var(--text-color);
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    line-height: 15px;
+    align-items: center;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: var(--button-bg);
+    border-radius: 15px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-size: 25pt;
+    color: var(--accent-color);
+}
+
+h2{
+    margin-bottom: 30px;
+    font-family: monospace;
+    font-style: italic;
+    font-size: 14pt;
+    color: #696969
+}
+
+.subtitle {
+    margin-bottom: 40px;
+    font-size: 14pt;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.difficulty-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn {
+    font-size: 14pt;
+    font-family: var(--font-main);
+    color: var(--text-color);
+    background-color: var(--button-bg);
+    border-color: var(--border-color);
+    border-width: 3px;
+    border-style: groove;
+    padding: 15px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-easy { 
+    background-color: #90EE90; 
+    border-color: #2a2b4e;
+}
+
+.btn-medium { 
+    background-color: #FFD700; 
+    border-color: #2a2b4e;
+}
+
+.btn-hard { 
+    background-color: #FF6B6B; 
+    border-color: #2a2b4e;
+}
+
+.btn-extreme { 
+    background-color: #8B0000; 
+    color: white;
+    border-color: #2a2b4e;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px;
+    }
+    
+    .difficulty-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        margin: 8px 0;
+        padding: 12px;
+    }
+}

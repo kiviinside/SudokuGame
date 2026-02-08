@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Судоку — Выбор сложности</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Судоку</h1>
+        <h2>ver. 1.2.0</h2>
+        <p class="subtitle">Выберите уровень сложности:</p>
+        
+        <div class="difficulty-buttons">
+            <button class="btn btn-easy" onclick="startGame('easy')">Легкий</button>
+            <button class="btn btn-medium" onclick="startGame('medium')">Средний</button>
+            <button class="btn btn-hard" onclick="startGame('hard')">Сложный</button>
+            <button class="btn btn-extreme" onclick="startGame('extreme')">Экстремальный</button>
+        </div>
+    </div>
+    
+    <script>
+        function startGame(difficulty) {
+            // Сохраняем сложность в локальное хранилище
+            localStorage.setItem('sudokuDifficulty', difficulty);
+            // Переходим на страницу игры
+            window.location.href = 'game.html';
+        }
+    </script>
+</body>
+</html>

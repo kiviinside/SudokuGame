@@ -1,0 +1,28 @@
+{
+  "name": "sudoku-game",
+  "version": "1.2.0",
+  "description": "Cудоку",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.sudoku.game",
+    "productName": "Судоку",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "createDesktopShortcut": true,
+      "runAfterFinish": false,
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^40.2.1",
+    "electron-builder": "^26.7.0"
+  }
+}

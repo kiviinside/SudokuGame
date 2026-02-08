@@ -1,0 +1,223 @@
+/* Сброс и базовые настройки */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-color: #7599be;
+  --text-color: #041744;
+  --button-bg: #b5d3f1;
+  --accent-color: #2d222f;
+  --border-color: #2a2b4e;
+  --card-bg: #4b2138;
+  --input-bg: #fbe2e3d3;
+  --error-color: #510000;
+  --success-border: #fbe2e2d3;
+  --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    margin: 0;
+    color: var(--text-color);
+    padding: 20px;
+    min-height: 100vh;
+    line-height: 15pt;
+    text-align: center;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-size: 25pt;
+    color: var(--accent-color);
+}
+
+.game-container {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.sudoku-grid {
+    table-layout: fixed;
+    width: 450px;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    margin: 0 auto;
+}
+
+.sudoku-grid td {
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 18pt;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    position: relative;
+}
+
+/* Границы для блоков 3×3 */
+.sudoku-grid tr:nth-child(3n) td {
+    border-bottom: 3px solid var(--border-color);
+}
+
+.sudoku-grid td:nth-child(3n) {
+    border-right: 3px solid var(--border-color);
+}
+
+/* Стили для ячеек */
+.cell {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 18pt;
+    font-weight: bold;
+    color: var(--text-color);
+    outline: none;
+}
+
+.cell:focus {
+    outline: 3px solid var(--accent-color);
+    background-color: rgba(255, 255, 0, 0.3);
+}
+
+.cell[readonly] {
+    color: var(--accent-color);
+    font-weight: bold;
+    background-color: rgba(181, 211, 241, 0.3);
+}
+
+.cell.error {
+    color: var(--error-color);
+    background-color: rgba(255, 0, 0, 0.1);
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 20px 0;
+    padding: 15px;
+    background-color: var(--button-bg);
+    border-radius: 10px;
+}
+
+.timer {
+    font-size: 18pt;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+.message {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16pt;
+    font-weight: bold;
+    min-height: 30px;
+}
+
+.message.success {
+    background-color: rgba(76, 175, 80, 0.3);
+    color: #2e7d32;
+}
+
+.message.error {
+    background-color: rgba(244, 67, 54, 0.3);
+    color: #c62828;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+.btn {
+    font-size: 14pt;
+    font-family: var(--font-main);
+    color: var(--text-color);
+    background-color: var(--button-bg);
+    border-color: var(--border-color);
+    border-width: 3px;
+    border-style: groove;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 130px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-check { 
+    background-color: #4CAF50; 
+    color: white;
+    border-color: #2a2b4e;
+}
+
+.btn-reset { 
+    background-color: #FF9800; 
+    color: white;
+    border-color: #2a2b4e;
+}
+
+.btn-hint { 
+    background-color: #2196F3; 
+    color: white;
+    border-color: #2a2b4e;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .sudoku-grid td {
+        width: 40px;
+        height: 40px;
+        font-size: 14pt;
+    }
+    
+    .cell {
+        font-size: 14pt;
+    }
+    
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        margin: 8px 0;
+        padding: 10px;
+    }
+    
+    .game-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
